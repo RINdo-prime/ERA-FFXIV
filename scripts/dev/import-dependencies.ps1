@@ -17,7 +17,7 @@ function Assert-InputFile([string]$Path, [string]$Hash, [long]$Size) {
         throw "Build input mismatch: $Path"
     }
 }
-$pending = foreach ($line in (Get-Content -LiteralPath (Join-Path $root 'profiles/build-inputs.sha256.txt') -Encoding UTF8)) {
+$pending = foreach ($line in (Get-Content -LiteralPath (Join-Path $root 'profiles/BUILD-INPUTS.txt') -Encoding UTF8)) {
     if ($line -cnotmatch '^([0-9a-f]{64})  (\d+)  (Smithbox-2\.2\.6|me3-0\.13\.0)/([A-Za-z0-9_. -]+(?:/[A-Za-z0-9_. -]+)*)$') {
         throw "Invalid build input: $line"
     }

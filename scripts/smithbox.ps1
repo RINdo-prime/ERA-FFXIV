@@ -40,7 +40,7 @@ function Get-SmithboxArchive([string]$Root, [string]$Stage) {
 
 function Initialize-BuilderDependencies([string]$Root, [string]$Stage, [string]$Pack) {
     $archive = Get-SmithboxArchive $Root $Stage
-    $inputs = Get-ManifestEntries (Join-Path $Root 'profiles/build-inputs.sha256.txt')
+    $inputs = Get-ManifestEntries (Join-Path $Root 'profiles/BUILD-INPUTS.txt')
     $files = @($inputs.Values | Where-Object { $_.Relative.StartsWith('Smithbox-2.2.6/') })
     if ($files.Count -ne 30) { throw 'Smithbox 依赖清单不完整。' }
 

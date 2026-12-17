@@ -208,7 +208,7 @@ try {
 
     $packageFiles = @(Get-LocalTreeFiles $releaseRoot)
     $manifest = Get-ManifestEntries $manifestPath
-    foreach ($required in @('profiles/release.me3', 'sam_runtime.dll', 'profiles/ASSET-HASHES.txt','profiles/build-inputs.sha256.txt','smithbox.ps1','prepare-assets.ps1','tools/builder/era-asset-pack.exe','tools/builder/era-asset-extract.exe')) {
+    foreach ($required in @('profiles/release.me3', 'sam_runtime.dll', 'profiles/ASSET-HASHES.txt','profiles/BUILD-INPUTS.txt','smithbox.ps1','prepare-assets.ps1','tools/builder/era-asset-pack.exe','tools/builder/era-asset-extract.exe')) {
         if (-not $manifest.ContainsKey($required)) { throw "发布清单缺少 $required。请重新下载并完整解压发布包。" }
     }
     Assert-BundledMe3 $manifest

@@ -6,7 +6,7 @@ Copyright © 2026 RINdo-prime
 
 ## 源码与版本
 
-- [ERA-FFXIV](https://github.com/RINdo-prime/ERA-FFXIV) 的构建步骤见 [BUILD.md](docs/BUILD.md)。各 Rust 组件依赖由 `Cargo.lock` 锁定，Windows 构建输入见 `profiles/build-inputs.sha256.txt`。
+- [ERA-FFXIV](https://github.com/RINdo-prime/ERA-FFXIV) 的构建步骤见 [BUILD.md](docs/BUILD.md)。各 Rust 组件依赖由 `Cargo.lock` 锁定，Windows 构建输入见 `profiles/BUILD-INPUTS.txt`。
 - [ME3 0.13.0](https://github.com/garyttierney/me3/tree/v0.13.0) 负责离线加载。Windows 包内的 `tools/me3` 保留上游 MIT 和 Apache-2.0 文本。
 - [Smithbox 2.2.6](https://github.com/vawser/Smithbox/tree/d144cc7f85b755665f3291edf1bae847094c1963) 提供 [Andre 与 SoulsFormats](https://github.com/vawser/Smithbox/tree/d144cc7f85b755665f3291edf1bae847094c1963/src/Andre) 及 [HKLib 相关组件](https://github.com/vawser/Smithbox/tree/d144cc7f85b755665f3291edf1bae847094c1963/src/Havok)。合成器在同一进程引用 Andre.SoulsFormats，保留其 GPLv3 文本。Smithbox 和 HKLib 各自的 MIT 声明见[构建器的第三方说明](tools/builder/THIRD-PARTY-NOTICES.txt)。
 - 上述说明也记录了 .NET Runtime 10.0.14、ASP.NET Core 10.0.12 的部分组件、DotNext、ZstdNet 及其 Windows x64 原生库、BouncyCastle、CommunityToolkit 和 System.IO.Hashing。导入的上游文件按字节比对。构建时引用的 30 个 Smithbox 文件不随模组 ZIP 或合成器发布。启动器从玩家提供的原始 ZIP 或 Smithbox 官方发行页获取它们。

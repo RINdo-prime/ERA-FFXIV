@@ -23,7 +23,7 @@ try {
         Copy-Item -LiteralPath $Archive -Destination $zip
     }
     $profiles = [IO.Directory]::CreateDirectory((Join-Path $root 'profiles'))
-    Copy-Item -LiteralPath (Join-Path $repo 'profiles/build-inputs.sha256.txt') -Destination $profiles.FullName
+    Copy-Item -LiteralPath (Join-Path $repo 'profiles/BUILD-INPUTS.txt') -Destination $profiles.FullName
     foreach ($pass in 1,2) {
         $stage = (New-Item -ItemType Directory -Path (Join-Path $root "pass$pass")).FullName
         $env:DOTNET_BUNDLE_EXTRACT_BASE_DIR = Join-Path $stage 'runtime'

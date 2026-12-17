@@ -49,7 +49,7 @@ function Assert-BuilderBundle([string]$Path) {
                 throw "禁止的构建器内嵌文件 $name"
             }
         }
-        $inputs = Get-ManifestEntries (Join-Path $repoRoot 'profiles/build-inputs.sha256.txt')
+        $inputs = Get-ManifestEntries (Join-Path $repoRoot 'profiles/BUILD-INPUTS.txt')
         $external = @($inputs.Keys | Where-Object { $_.StartsWith('Smithbox-2.2.6/') })
         if ($external.Count -ne 30) { throw 'Smithbox 清单不完整。' }
         foreach ($item in $external) {
@@ -151,7 +151,7 @@ Copy-Item -LiteralPath $libraryNotice -Destination (Join-Path $repoRoot 'target/
 $sourceList = [ordered]@{
     'profiles/ASSET-HASHES.txt'      = 'profiles/ASSET-HASHES.txt'
     'smithbox.ps1'                   = 'scripts/smithbox.ps1'
-    'profiles/build-inputs.sha256.txt' = 'profiles/build-inputs.sha256.txt'
+    'profiles/BUILD-INPUTS.txt' = 'profiles/BUILD-INPUTS.txt'
     'prepare-assets.ps1'              = 'scripts/prepare-assets.ps1'
     'sam_runtime.dll'                 = 'target/w14-release/release/sam_runtime.dll'
     'tools/builder/era-asset-extract.exe' = 'target/w14-release/release/era-asset-extract.exe'
