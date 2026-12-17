@@ -1,0 +1,54 @@
+[package]
+license = "GPL-3.0-only"
+name = "er-ffxiv-core"
+version = "0.2.0"
+edition = "2021"
+description = "Shared Elden Ring x FFXIV multi-job runtime core (DX12 AVFX, WASAPI SCD audio, skeleton/HKB, combat geometry, HUD & JobPlugin host)"
+
+[lib]
+name = "er_ffxiv_core"
+crate-type = ["rlib"]
+
+[features]
+default = []
+# Dev-only RAM stat-requirement unlock & MapItemMan::GrantItem test weapon helper.
+# Strictly disabled in default/release builds per BLUEPRINT-v2.
+dev-weapon-grant = []
+w09a-probe = []
+
+[dependencies]
+bcndecode = "0.2.0"
+eldenring = { git = "https://github.com/vswarte/fromsoftware-rs.git", rev = "57023153d786c4b13fe95d9170e6dcd9d35093ea" }
+fromsoftware-shared = { git = "https://github.com/vswarte/fromsoftware-rs.git", rev = "57023153d786c4b13fe95d9170e6dcd9d35093ea" }
+glam = "0.30"
+hudhook = { version = "0.9.3", default-features = false, features = ["dx12"] }
+imgui = "0.12"
+ironworks = { git = "https://github.com/ackwell/ironworks.git", rev = "49bdf0384c7b4390f590e06a80874aee2d7a3bfd", features = ["sqpack", "tex", "excel"] }
+lewton = "0.10.2"
+ogg = "0.8.0"
+parking_lot = "0.12"
+sha2 = "0.10"
+windows = { version = "0.62", features = [
+    "Win32_Devices_HumanInterfaceDevice",
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D12",
+    "Win32_Graphics_Direct3D_Fxc",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_Audio",
+    "Win32_Media_KernelStreaming",
+    "Win32_Media_Multimedia",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Performance",
+    "Win32_System_Registry",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=lf
+*.tsv text eol=lf
+*.hlsl text eol=crlf
+*.me3 text eol=crlf

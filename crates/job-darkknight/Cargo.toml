@@ -1,0 +1,9 @@
+[package]
+license = "GPL-3.0-only"
+name = "job-darkknight"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+er-ffxiv-core = { path = "../er-ffxiv-core" }
+imgui = "0.12"

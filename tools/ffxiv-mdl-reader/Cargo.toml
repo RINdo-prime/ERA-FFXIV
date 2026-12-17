@@ -1,0 +1,12 @@
+[package]
+license = "GPL-3.0-only"
+name = "ffxiv-mdl-reader"
+default-run = "ffxiv-mdl-reader"
+version = "0.1.0"
+edition = "2021"
+description = "Clean-room read-only FFXIV 7.x MDL/MTRL/TEX extractor and SpecGloss-to-ER PBR baker (W04c)"
+
+[dependencies]
+bcndecode = "0.2.0"
+glam = "0.30"
+ironworks = { git = "https://github.com/ackwell/ironworks.git", rev = "49bdf0384c7b4390f590e06a80874aee2d7a3bfd", features = ["sqpack", "tex", "excel"] }

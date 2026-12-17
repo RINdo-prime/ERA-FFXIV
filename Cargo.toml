@@ -1,0 +1,19 @@
+[workspace]
+members = [
+    "crates/er-ffxiv-core",
+    "crates/job-samurai",
+    "crates/job-redmage",
+    "crates/job-scholar",
+    "crates/job-darkknight",
+    "crates/sam-runtime",
+    "tools/ffxiv-mdl-reader",
+]
+resolver = "2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+debug = false
+strip = "symbols"

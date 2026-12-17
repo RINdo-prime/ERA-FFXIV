@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <BaseOutputPath>..\..\target\asset-pack\bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>..\..\target\asset-pack\obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

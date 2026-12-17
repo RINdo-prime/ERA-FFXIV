@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <BaseOutputPath>..\..\target\parts-converter\bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>..\..\target\parts-converter\obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

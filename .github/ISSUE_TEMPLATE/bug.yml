@@ -1,0 +1,24 @@
+name: 报告问题
+description: 安装、启动或游玩时遇到问题
+body:
+  - type: markdown
+    attributes:
+      value: 请勿上传游戏文件、存档、完整日志或配置。请先遮住路径、用户名和 Steam ID。
+  - type: input
+    id: versions
+    attributes:
+      label: 模组、法环、FF14 和 Windows 的版本
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 发生了什么？怎样能重现？
+      description: 如果是在游戏里，请写明使用的职业、武器和技能。
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: 报错原文或删去个人信息后的相关日志
+      render: text

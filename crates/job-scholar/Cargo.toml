@@ -1,0 +1,10 @@
+[package]
+license = "GPL-3.0-only"
+name = "job-scholar"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+er-ffxiv-core = { path = "../er-ffxiv-core" }
+imgui = "0.12"
+glam = "0.30"

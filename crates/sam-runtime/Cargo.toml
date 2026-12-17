@@ -1,0 +1,30 @@
+[package]
+license = "GPL-3.0-only"
+name = "sam-runtime"
+version = "0.2.0"
+edition = "2021"
+description = "Thin unified DLL entry (sam_runtime.dll) hosting er-ffxiv-core + registered JobPlugins"
+
+[lib]
+name = "sam_runtime"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+dev-weapon-grant = ["er-ffxiv-core/dev-weapon-grant"]
+w09a-probe = ["er-ffxiv-core/w09a-probe"]
+
+[dependencies]
+er-ffxiv-core = { path = "../er-ffxiv-core" }
+job-samurai = { path = "../job-samurai" }
+job-redmage = { path = "../job-redmage" }
+job-scholar = { path = "../job-scholar" }
+job-darkknight = { path = "../job-darkknight" }
+hudhook = { version = "0.9.3", default-features = false, features = ["dx12"] }
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_SystemServices",
+] }
+
+[dev-dependencies]
+ironworks = { git = "https://github.com/ackwell/ironworks.git", rev = "49bdf0384c7b4390f590e06a80874aee2d7a3bfd", features = ["sqpack", "tex", "excel"] }

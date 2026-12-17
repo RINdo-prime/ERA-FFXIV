@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <OutputType>Exe</OutputType>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Andre.SoulsFormats">
+      <HintPath>..\vendor\Smithbox-2.2.6\Andre.SoulsFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="Andre.Formats">
+      <HintPath>..\vendor\Smithbox-2.2.6\Andre.Formats.dll</HintPath>
+    </Reference>
+    <Reference Include="Andre.Core">
+      <HintPath>..\vendor\Smithbox-2.2.6\Andre.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Andre.IO">
+      <HintPath>..\vendor\Smithbox-2.2.6\Andre.IO.dll</HintPath>
+    </Reference>
+    <Reference Include="ZstdNet">
+      <HintPath>..\vendor\Smithbox-2.2.6\ZstdNet.dll</HintPath>
+    </Reference>
+    <Reference Include="HKLib">
+      <HintPath>..\vendor\Smithbox-2.2.6\Havok.HKLib.dll</HintPath>
+    </Reference>
+    <Reference Include="HKLib.Reflection">
+      <HintPath>..\vendor\Smithbox-2.2.6\Havok.HKLib.Reflection.dll</HintPath>
+    </Reference>
+    <Reference Include="HKLib.Serialization">
+      <HintPath>..\vendor\Smithbox-2.2.6\Havok.HKLib.Serialization.dll</HintPath>
+    </Reference>
+    <Reference Include="Havok.Shared">
+      <HintPath>..\vendor\Smithbox-2.2.6\Havok.Shared.dll</HintPath>
+    </Reference>
+    <Compile Include="..\anibnd-packer\ErGameArchiveSource.cs" Link="ErGameArchiveSource.cs" />
+    <None Include="..\vendor\Smithbox-2.2.6\Assets\UXM Dictionaries\EldenRingDictionary.txt"
+          Link="Assets\UXM Dictionaries\EldenRingDictionary.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\vendor\Smithbox-2.2.6\libzstd.dll" Link="libzstd.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\vendor\Smithbox-2.2.6\bhd5_decrypt_rust.dll" Link="bhd5_decrypt_rust.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\vendor\Smithbox-2.2.6\Res\HavokTypeRegistry20180100.xml" Link="Res\HavokTypeRegistry20180100.xml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

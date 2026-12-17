@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <BaseOutputPath>..\..\target\anibnd-packer\bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>..\..\target\anibnd-packer\obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

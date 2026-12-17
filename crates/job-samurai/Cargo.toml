@@ -1,0 +1,21 @@
+[package]
+license = "GPL-3.0-only"
+name = "job-samurai"
+version = "0.2.0"
+edition = "2021"
+description = "FFXIV Samurai (SAM) JobPlugin built on er-ffxiv-core"
+
+[lib]
+name = "job_samurai"
+crate-type = ["rlib"]
+
+[dependencies]
+er-ffxiv-core = { path = "../er-ffxiv-core" }
+eldenring = { git = "https://github.com/vswarte/fromsoftware-rs.git", rev = "57023153d786c4b13fe95d9170e6dcd9d35093ea" }
+fromsoftware-shared = { git = "https://github.com/vswarte/fromsoftware-rs.git", rev = "57023153d786c4b13fe95d9170e6dcd9d35093ea" }
+glam = "0.30"
+imgui = "0.12"
+parking_lot = "0.12"
+
+[dev-dependencies]
+hudhook = { version = "0.9.3", default-features = false, features = ["dx12"] }

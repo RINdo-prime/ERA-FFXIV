@@ -1,0 +1,23 @@
+profileVersion = "v1"
+savefile = "ER0000.ff14_samurai_native.sl2"
+start_online = false
+
+[[supports]]
+game = "eldenring"
+
+[[natives]]
+path = "../sam_runtime.dll"
+optional = false
+enabled = true
+load_before = []
+load_after = []
+load_early = false
+
+[[packages]]
+id = "era-ffxiv-v2"
+enabled = true
+path = "../mod-assets"
+load_after = []
+load_before = []
+
+[debug_properties]
