@@ -53,8 +53,8 @@ ERA-FFXIV 将《最终幻想 XIV》7.0 的四套职业战斗系统带入《艾�
 
 ### 首次安装
 
-1. 从 [Releases](https://github.com/RINdo-prime/ERA-FFXIV/releases) 下载 `ERA-FFXIV-v2.4.0-Steam.zip` 和同名的 `.sha256` 文件。[核对校验值](docs/ROLLBACK_AND_INTEGRITY.md)后，完整解压到两个游戏目录之外的可写文件夹。GitHub 自动生成的 **Source code** 压缩包仅供开发使用。
-2. 退出法环，双击 **`Launch-ERA-FFXIV.cmd`**。若启动器未能自动定位游戏，按提示选择法环的 `eldenring.exe` 和 FF14 的安装根目录。
+1. 在 [Releases](https://github.com/RINdo-prime/ERA-FFXIV/releases/tag/v2.4.0) 中只需下载 **`ERA-FFXIV-v2.4.0-Steam.zip`**，完整解压到两个游戏目录之外的可写文件夹。
+2. 退出法环，双击 **`Launch-ERA-FFXIV.cmd`**。请保留 `launch-v2.ps1` 等脚本，启动器会自动调用，无需手动运行。若未能自动定位游戏，按提示选择法环的 `eldenring.exe` 和 FF14 的安装根目录。
 3. 首次准备时，启动器先检查同目录下的 `Smithbox_2_2_6_2026_09_20_b.zip`。如果没有该文件，会从 GitHub 下载并校验。**离线安装**请提前从 [Smithbox 2.2.6 官方发行页](https://github.com/vawser/Smithbox/releases/tag/2.2.6) 下载这个 ZIP，原样放在 `Launch-ERA-FFXIV.cmd` 旁边。无需解压或运行 Smithbox。
 4. 启动器会在本机生成并校验 **95 个文件**，可能需要数分钟。请保持窗口开启。后续启动会复用通过校验的文件，无需再次联网获取 Smithbox。
 5. 若出现复制存档的提示，输入 **Y** 继续使用原版角色。输入 **N** 会取消本次启动。
@@ -72,7 +72,9 @@ ERA-FFXIV 将《最终幻想 XIV》7.0 的四套职业战斗系统带入《艾�
 | 两种存档都没有 | 游戏会创建独立的模组存档，从新角色开始。 |
 
 <details>
-<summary>只检查环境、提前生成文件或从旧版升级</summary>
+<summary>进阶选项 · 校验下载、检查环境、提前生成文件或从旧版升级</summary>
+
+如需[核对玩家包的 SHA-256](docs/ROLLBACK_AND_INTEGRITY.md)，可对照发行页列出的校验值，或下载同名的 `.sha256` 文件。正常安装无需下载该文件。
 
 在解压目录中打开命令提示符，按需运行以下命令。两条命令均不会启动游戏。
 
