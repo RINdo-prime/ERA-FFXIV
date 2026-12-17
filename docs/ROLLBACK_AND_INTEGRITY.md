@@ -12,7 +12,7 @@ Get-FileHash -Algorithm SHA256 .\ERA-FFXIV-v2.4.0-Steam.zip
 
 ## 启动器自动校验
 
-- `MANIFEST-SHA256.txt` 校验程序、脚本、配置、文档、ME3 和两份自包含工具。
+- `profiles/MANIFEST-SHA256.txt` 校验程序、脚本、配置、文档、ME3 和两份自包含工具。
 - `profiles/ASSET-HASHES.txt` 记录 95 项本地输出的哈希、大小与相对路径。ZIP 不附带这 95 个文件。首次启动在独立临时目录生成，通过校验后移入 `mod-assets`。
 - `Launch-ERA-FFXIV.cmd --dry-run` 只做预检。缺少缓存时提示首次使用。`--prepare-only` 只准备缓存。两个模式都不会启动游戏。
 - 同时只能运行一个启动器。客户端更新、资产损坏或多余文件会触发重新合成。若合成失败，请保留报错，核对客户端版本和剩余空间。旧缓存可能位于 `.era-previous-*`。意外中断后可重试，遇到未受管理目录提示时请解压到新目录。
@@ -39,7 +39,7 @@ Get-FileHash -Algorithm SHA256 .\ERA-FFXIV-v2.4.0-Steam.zip
 只运行校验可在发布目录执行以下命令。路径无法自动发现时可加 `-EldenRingExe`。
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall-and-restore.ps1 -VerifyOnly
+.\Uninstall-and-Restore.cmd -VerifyOnly
 ```
 
 ## Steam 1.16 原版 SHA-256 基线

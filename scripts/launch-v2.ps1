@@ -200,7 +200,7 @@ try {
     . (Join-Path $PSScriptRoot 'release-common.ps1')
     if ($DryRun -and $PrepareOnly) { throw '预检与合成模式不可同时指定。' }
     $releaseRoot = (Get-Item -LiteralPath (Get-ReleaseRoot)).FullName
-    $manifestPath = Join-Path $releaseRoot 'MANIFEST-SHA256.txt'
+    $manifestPath = Join-Path $releaseRoot $ManifestRelative
     if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) {
         throw '发布包不完整。请将 ZIP 完整解压到独立文件夹，再双击 Launch-ERA-FFXIV.cmd。'
     }
@@ -208,7 +208,10 @@ try {
 
     $packageFiles = @(Get-LocalTreeFiles $releaseRoot)
     $manifest = Get-ManifestEntries $manifestPath
-    foreach ($required in @('profiles/release.me3', 'sam_runtime.dll', 'profiles/ASSET-HASHES.txt','profiles/BUILD-INPUTS.txt','smithbox.ps1','prepare-assets.ps1','tools/builder/era-asset-pack.exe','tools/builder/era-asset-extract.exe')) {
+    foreach ($required in @('profiles/release.me3', $RuntimePath, 'profiles/ASSET-HASHES.txt','profiles/BUILD-INPUTS.txt',
+        'scripts/launch-v2.ps1','scripts/release-common.ps1','scripts/smithbox.ps1','scripts/prepare-assets.ps1',
+        'scripts/uninstall-and-restore.ps1','Launch-ERA-FFXIV.cmd','Uninstall-and-Restore.cmd',
+        'tools/builder/era-asset-pack.exe','tools/builder/era-asset-extract.exe')) {
         if (-not $manifest.ContainsKey($required)) { throw "发布清单缺少 $required。请重新下载并完整解压发布包。" }
     }
     Assert-BundledMe3 $manifest
@@ -232,7 +235,7 @@ try {
     if ($releaseRoot -eq $resolvedFfxiv -or $releaseRoot.StartsWith($resolvedFfxiv.TrimEnd('\') + '\',[StringComparison]::OrdinalIgnoreCase)) {
         throw '请将发布包解压到 FF14 客户端目录之外。'
     }
-    . (Join-Path $releaseRoot 'prepare-assets.ps1')
+    . (Join-Path $releaseRoot 'scripts/prepare-assets.ps1')
     if (-not $DryRun) {
         if (Get-Process -Name eldenring -ErrorAction SilentlyContinue) { throw '请先完全退出游戏。' }
         try {

@@ -20,6 +20,8 @@ foreach ($p in $paths) {
 }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 . (Join-Path $PSScriptRoot 'release-common.ps1')
+. (Join-Path $PSScriptRoot 'dev/release-layout.ps1')
+$sourceList = Get-PlayerFileMap
 $pins = Get-ManifestEntries (Join-Path $repo 'profiles/v2.4.0-tools.sha256.txt')
 $archive = [IO.Compression.ZipFile]::OpenRead($player)
 try {
@@ -28,19 +30,27 @@ try {
         $p = $entry.FullName.Replace('\','/') -creplace '^ERA-FFXIV-v2\.4\.0-Steam/',''
         if ($seen.ContainsKey($p)) { throw "玩家包路径重复 $p" }
         $seen[$p] = $true
+        if ($p -ceq $ManifestRelative) { continue }
+        if ($sourceList.Keys -cnotcontains $p) { throw "玩家包包含未登记文件 $p" }
         if ($pins.ContainsKey($p)) { $hash = $pins[$p].Hash }
-        elseif ($p -eq 'MANIFEST-SHA256.txt' -or $p -eq 'tools/builder/COPYRIGHT-library.html' -or $p.StartsWith('tools/me3/')) { continue }
+        elseif ($p -eq 'tools/builder/COPYRIGHT-library.html' -or $p.StartsWith('tools/me3/')) { continue }
         else {
-            $source = if ($p -match '\.(cmd|ps1)$') { "scripts/$p" } else { $p }
+            $source = $sourceList[$p]
             if ($paths -cnotcontains $source) { throw "缺少源码 $source" }
-            $hash = Get-ReleaseHash (Join-Path $repo $source)
+            $file = Join-Path $repo $source
+            if ($p.EndsWith('.md')) {
+                $bytes = [Text.Encoding]::UTF8.GetBytes((Get-PlayerMarkdown $file $p))
+                $expected = [IO.MemoryStream]::new($bytes, $false)
+                try { $hash = (Get-FileHash -InputStream $expected -Algorithm SHA256).Hash }
+                finally { $expected.Dispose() }
+            } else { $hash = Get-ReleaseHash $file }
         }
         $stream = $entry.Open()
         try { $actual = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash }
         finally { $stream.Dispose() }
         if ($actual -ne $hash) { throw "玩家包不匹配当前提交 $p" }
     }
-    foreach ($required in @($pins.Keys) + @('README.md','LICENSE','RUNTIME-LINKING-EXCEPTION.txt','smithbox.ps1')) {
+    foreach ($required in @($sourceList.Keys) + @($ManifestRelative)) {
         if (-not $seen.ContainsKey($required)) { throw "缺少玩家包文件 $required" }
     }
 } finally { $archive.Dispose() }

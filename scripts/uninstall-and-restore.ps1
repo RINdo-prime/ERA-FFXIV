@@ -42,7 +42,7 @@ try {
     }
 
     $forbiddenInGameDir = @(
-        'sam_runtime.dll', 'dinput8.dll', 'mod-assets', 'profiles\release.me3',
+        'sam_runtime.dll', $RuntimePath, 'dinput8.dll', 'mod-assets', 'profiles\release.me3',
         'action\variableNameId.txt', 'action\eventNameId.txt', 'action\stateNameId.txt',
         'chr\c0000.anibnd.dcx', 'chr\c0000.behbnd.dcx', 'chr\c0000_a00_hi.anibnd.dcx',
         'chr\c0000_a2x.anibnd.dcx', 'chr\c4351.chrbnd.dcx',

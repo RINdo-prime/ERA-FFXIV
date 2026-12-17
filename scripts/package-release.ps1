@@ -7,6 +7,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'release-common.ps1')
+. (Join-Path $PSScriptRoot 'dev/release-layout.ps1')
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $distRoot = Join-Path $repoRoot 'dist'
@@ -72,12 +73,15 @@ function Assert-PackageCompliance([string]$Root, [string[]]$AllowedPaths) {
             if ($pins[$relative].Hash -ne (Get-FileHash -LiteralPath $file.FullName).Hash) { throw "构建器未通过校验 $relative" }
         } elseif ($relative -imatch '^(?:mod-assets/)|\.dcx$') {
             throw "本地挂载资产不可进入公开包 $relative"
-        } elseif ($relative -cne 'sam_runtime.dll' -and
+        } elseif ($relative -cne $RuntimePath -and
             ($relative -match $forbidden -or $relative -match '(?i)(?:^|/)logs(?:/|$)|ER0000|sqpack|era-ffxiv-paths\.json')) {
             throw "发布包包含禁止分发的文件。文件 $relative"
         }
         if ($AllowedPaths -cnotcontains $relative) {
             throw "文件不在公开发布白名单中。文件 $relative"
+        }
+        if ($relative -notmatch '/' -and $relative -cnotin 'Launch-ERA-FFXIV.cmd','Uninstall-and-Restore.cmd','README.md') {
+            throw "玩家包根目录出现额外文件 $relative"
         }
         if ($file.Extension -in '.ps1', '.cmd', '.md', '.me3', '.txt' -or $relative -in $Me3Licenses) {
             $content = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8
@@ -90,7 +94,14 @@ function Assert-PackageCompliance([string]$Root, [string[]]$AllowedPaths) {
     foreach ($relative in ($AllowedPaths + $Me3Licenses)) {
         if ($actualPaths -cnotcontains $relative) { throw "发布包缺少白名单文件 $relative。" }
     }
-    Assert-OfflineProfile (Join-Path $Root 'profiles\release.me3')
+    $profile = Join-Path $Root 'profiles\release.me3'
+    Assert-OfflineProfile $profile
+    $paths = @(foreach ($line in (Get-Content -LiteralPath $profile -Encoding UTF8)) {
+        if ($line -cmatch '^\s*path\s*=\s*"([^"]+)"\s*$') { $Matches[1] }
+    })
+    if ($paths.Count -ne 2 -or $paths[0] -cne "../$RuntimePath" -or $paths[1] -cne '../mod-assets') {
+        throw 'ME3 的运行库或本地资产路径与玩家包目录不匹配。'
+    }
 }
 
 function Assert-ZipContents([string]$Path, [string]$Root, $Manifest) {
@@ -104,7 +115,7 @@ function Assert-ZipContents([string]$Path, [string]$Root, $Manifest) {
             }
             $relative = $name.Substring($packageName.Length + 1)
             if (-not $seen.Add($relative)) { throw "ZIP 路径重复。条目 $name" }
-            if ($relative -ceq 'MANIFEST-SHA256.txt') {
+            if ($relative -ceq $ManifestRelative) {
                 $file = Get-Item -LiteralPath (Join-Path $Root $relative)
                 $expectedHash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
                 $expectedLength = $file.Length
@@ -148,42 +159,12 @@ $libraryNotice = Join-Path $sysroot 'share/doc/rust/COPYRIGHT-library.html'
 if (-not (Test-Path -LiteralPath $libraryNotice -PathType Leaf)) { throw '请安装当前工具链的 rust-docs 组件。' }
 Copy-Item -LiteralPath $libraryNotice -Destination (Join-Path $repoRoot 'target/w14-release/COPYRIGHT-library.html') -Force
 
-$sourceList = [ordered]@{
-    'profiles/ASSET-HASHES.txt'      = 'profiles/ASSET-HASHES.txt'
-    'smithbox.ps1'                   = 'scripts/smithbox.ps1'
-    'profiles/BUILD-INPUTS.txt' = 'profiles/BUILD-INPUTS.txt'
-    'prepare-assets.ps1'              = 'scripts/prepare-assets.ps1'
-    'sam_runtime.dll'                 = 'target/w14-release/release/sam_runtime.dll'
-    'tools/builder/era-asset-extract.exe' = 'target/w14-release/release/era-asset-extract.exe'
-    'tools/builder/era-asset-pack.exe' = 'target/w14-release/builder/era-asset-pack.exe'
-    'tools/builder/LICENSE-MIT'        = 'tools/builder/LICENSE-MIT'
-    'tools/builder/LICENSE-GPL-3.0'    = 'tools/builder/LICENSE-GPL-3.0'
-    'tools/builder/THIRD-PARTY-NOTICES.txt' = 'tools/builder/THIRD-PARTY-NOTICES.txt'
-    'profiles/release.me3'            = 'profiles/release.me3'
-    'Launch-ERA-FFXIV.cmd'            = 'scripts/Launch-ERA-FFXIV.cmd'
-    'Uninstall-and-Restore.cmd'       = 'scripts/Uninstall-and-Restore.cmd'
-    'launch-v2.ps1'                   = 'scripts/launch-v2.ps1'
-    'uninstall-and-restore.ps1'       = 'scripts/uninstall-and-restore.ps1'
-    'release-common.ps1'              = 'scripts/release-common.ps1'
-    'RUNTIME-LINKING-EXCEPTION.txt'     = 'RUNTIME-LINKING-EXCEPTION.txt'
-    'tools/builder/COPYRIGHT-library.html' = 'target/w14-release/COPYRIGHT-library.html'
-    'LICENSE'                         = 'LICENSE'
-    'CHANGELOG.md'                    = 'CHANGELOG.md'
-    'THIRD-PARTY-NOTICES.md'          = 'THIRD-PARTY-NOTICES.md'
-    'docs/BUILD.md'                   = 'docs/BUILD.md'
-    'tools/builder/RUST-NOTICES.txt'  = 'tools/builder/RUST-NOTICES.txt'
-    'README.md'                       = 'README.md'
-    'docs/USER_GUIDE.md'              = 'docs/USER_GUIDE.md'
-    'docs/ROLLBACK_AND_INTEGRITY.md'   = 'docs/ROLLBACK_AND_INTEGRITY.md'
-}
-foreach ($relative in (@($Me3Hashes.Keys) + $Me3Licenses)) {
-    $sourceList[$relative] = $relative.Replace('tools/me3/', 'tools/vendor/me3-0.13.0/')
-}
+$sourceList = Get-PlayerFileMap
 foreach ($relative in $sourceList.Keys) {
     $source = Join-Path $repoRoot $sourceList[$relative]
     if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw "缺少发布源文件 $($sourceList[$relative])。" }
 }
-foreach ($name in 'sam_runtime.dll','tools/builder/era-asset-pack.exe','tools/builder/era-asset-extract.exe') {
+foreach ($name in $RuntimePath,'tools/builder/era-asset-pack.exe','tools/builder/era-asset-extract.exe') {
     if (-not $pins.ContainsKey($name)) { throw "缺少程序指纹 $name" }
 }
 $assets = Get-ManifestEntries (Join-Path $repoRoot $sourceList['profiles/ASSET-HASHES.txt'])
@@ -204,14 +185,19 @@ try {
     foreach ($relative in $sourceList.Keys) {
         $destination = Join-Path $stageDir $relative
         [IO.Directory]::CreateDirectory((Split-Path -Parent $destination)) | Out-Null
-        Copy-Item -LiteralPath (Join-Path $repoRoot $sourceList[$relative]) -Destination $destination
+        $source = Join-Path $repoRoot $sourceList[$relative]
+        if ($relative.EndsWith('.md')) {
+            [IO.File]::WriteAllText($destination, (Get-PlayerMarkdown $source $relative), $utf8)
+        } else {
+            Copy-Item -LiteralPath $source -Destination $destination
+        }
         $stagedFiles[$relative] = $destination
     }
     Assert-PackageCompliance $stageDir @($stagedFiles.Keys)
     Assert-ManifestFiles $pins $stageDir '程序发生变更，请复核构建产物后更新版本指纹。'
     Assert-BuilderBundle (Join-Path $stageDir 'tools/builder/era-asset-pack.exe')
 
-    $manifestPath = Join-Path $stageDir 'MANIFEST-SHA256.txt'
+    $manifestPath = Join-Path $stageDir $ManifestRelative
     Write-HashManifest $manifestPath $stagedFiles
     $manifest = Get-ManifestEntries $manifestPath
     if ($manifest.Count -ne $stagedFiles.Count) { throw 'SHA-256 清单条目数不符。' }

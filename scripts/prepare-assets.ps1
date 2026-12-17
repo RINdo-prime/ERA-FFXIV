@@ -13,7 +13,7 @@ function Get-ClientKey([string]$Game, [string]$Ffxiv, $Manifest) {
         throw 'Steam 1.16 自带的 Oodle 与基线不同。请验证游戏文件。'
     }
     $lines = @('v2.4.0', $version, $ExpectedEldenRingSha256)
-    foreach ($name in 'profiles/ASSET-HASHES.txt','tools/builder/era-asset-extract.exe','tools/builder/era-asset-pack.exe','sam_runtime.dll') {
+    foreach ($name in 'profiles/ASSET-HASHES.txt','tools/builder/era-asset-extract.exe','tools/builder/era-asset-pack.exe',$RuntimePath) {
         $lines += $Manifest[$name].Hash
     }
     foreach ($name in 'Data0.bhd','Data1.bhd','Data2.bhd','Data3.bhd','regulation.bin') {
@@ -101,8 +101,8 @@ function Install-LocalAssets($Root, $Game, $Ffxiv, $Manifest, [switch]$ReadOnly)
     $state = Join-Path $Root 'asset-cache.sha256'
     $entries = Get-ManifestEntries (Join-Path $Root 'profiles\ASSET-HASHES.txt')
     if ($entries.Count -ne 95 -or $entries.ContainsKey('sam_runtime.dll')) { throw '本地合成清单无效。' }
-    $entries.Add('sam_runtime.dll',$Manifest['sam_runtime.dll'])
-    $dll = Join-Path $Root 'sam_runtime.dll'
+    $entries.Add($RuntimePath,$Manifest[$RuntimePath])
+    $dll = Join-Path $Root $RuntimePath
     if (Test-Path -LiteralPath $assets) {
         if (-not [IO.File]::Exists($state) -or [IO.File]::ReadAllText($state) -cnotmatch '^[A-F0-9]{64}$') {
             throw '检测到非本包管理的 mod-assets。请保留原目录，将本包解压至新的独立目录。'

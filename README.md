@@ -54,12 +54,14 @@ ERA-FFXIV 将《最终幻想 XIV》7.0 的四套职业战斗系统带入《艾�
 ### 首次安装
 
 1. 在 [Releases](https://github.com/RINdo-prime/ERA-FFXIV/releases/tag/v2.4.0) 中只需下载 **`ERA-FFXIV-v2.4.0-Steam.zip`**，完整解压到两个游戏目录之外的可写文件夹。
-2. 退出法环，双击 **`Launch-ERA-FFXIV.cmd`**。请保留 `launch-v2.ps1` 等脚本，启动器会自动调用，无需手动运行。若未能自动定位游戏，按提示选择法环的 `eldenring.exe` 和 FF14 的安装根目录。
+2. 退出法环，双击 **`Launch-ERA-FFXIV.cmd`**。请保留所有子文件夹，无需手动运行 `scripts` 里的脚本。若未能自动定位游戏，按提示选择法环的 `eldenring.exe` 和 FF14 的安装根目录。
 3. 首次准备时，启动器先检查同目录下的 `Smithbox_2_2_6_2026_09_20_b.zip`。如果没有该文件，会从 GitHub 下载并校验。**离线安装**请提前从 [Smithbox 2.2.6 官方发行页](https://github.com/vawser/Smithbox/releases/tag/2.2.6) 下载这个 ZIP，原样放在 `Launch-ERA-FFXIV.cmd` 旁边。无需解压或运行 Smithbox。
 4. 启动器会在本机生成并校验 **95 个文件**，可能需要数分钟。请保持窗口开启。后续启动会复用通过校验的文件，无需再次联网获取 Smithbox。
 5. 若出现复制存档的提示，输入 **Y** 继续使用原版角色。输入 **N** 会取消本次启动。
 
 进入游戏后，在右手装备对应类别的武器即可激活职业。发行版不额外发放武器。
+
+解压后，根目录只有启动、卸载两个 CMD 文件和这份说明。玩家手册和许可在 `docs`，启动脚本在 `scripts`，配置与校验清单在 `profiles`，运行库和工具在 `tools`。
 
 ### 存档与进度
 

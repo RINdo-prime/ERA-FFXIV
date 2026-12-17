@@ -4,7 +4,7 @@
 
 ## 开始游戏
 
-1. [核对 ZIP](ROLLBACK_AND_INTEGRITY.md)，完整解压到两个游戏目录之外的新文件夹。包里已经有 Mod Engine 3，不用另装。
+1. 将 `ERA-FFXIV-v2.4.0-Steam.zip` 完整解压到两个游戏目录之外的新文件夹。包里已经有 Mod Engine 3，不用另装。
 2. 确认 Steam 已登录，法环已经退出。双击 `Launch-ERA-FFXIV.cmd`。如果需要手动选路径，法环选 `eldenring.exe`，FF14 选含 `game\sqpack` 的根目录。
 3. 启动器优先使用本地 Smithbox ZIP，找不到时自动从 GitHub 获取（约 283 MiB）。等待首次合成完成。启动器会检查 95 个文件，通常要等几分钟。请勿复制旧版 `mod-assets`。
 
@@ -29,7 +29,7 @@ Launch-ERA-FFXIV.cmd --dry-run
 预检校验文件、游戏版本、FFXIV 目录与离线配置。需要首次准备时会检查已有的 Smithbox ZIP 或提示下载大小。预检不下载、不写入、不启动 ME3 或游戏。需要手动指定路径时，使用已安装文件的实际位置替换下面的占位路径。
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\launch-v2.ps1 -DryRun -EldenRingExe '<法环 Game 目录>\eldenring.exe' -FfxivRoot '<FFXIV 安装目录>'
+.\Launch-ERA-FFXIV.cmd --dry-run -EldenRingExe '<法环 Game 目录>\eldenring.exe' -FfxivRoot '<FFXIV 安装目录>'
 ```
 
 ---
@@ -142,7 +142,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\launch-v2.ps1 -DryRun -Eld
 ## 5. 一键卸载与原版校验
 
 1. 完全退出《艾尔登法环》。
-2. 双击 `Uninstall-and-Restore.cmd`，确认显示「6/6 项原版 1.16 文件匹配」。如需仅校验，运行 `uninstall-and-restore.ps1 -VerifyOnly`。
+2. 双击 `Uninstall-and-Restore.cmd`，确认显示「6/6 项原版 1.16 文件匹配」。如需仅校验，运行 `Uninstall-and-Restore.cmd -VerifyOnly`。
 3. 直接从 Steam 启动原版。卸载脚本默认保留 `logs` 中的 TOML 键位与音量设置，以及两个存档。若要完全移除，对需要保留的 TOML 设置做备份后删除解压目录。 [回滚与完整性基线](ROLLBACK_AND_INTEGRITY.md)
 
 ## 6. 常见问题

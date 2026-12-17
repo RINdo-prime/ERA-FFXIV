@@ -60,6 +60,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-release.ps
 
 封装器会检查 `profiles/v2.4.0-tools.sha256.txt`。Windows MSVC 链接采用 `/Brepro` 和 `/DEBUG:NONE`，C# 发布关闭自动加入 Git 提交号。请在相同工具链上、不同路径中对照三个程序的完整哈希。不要让测试与发布构建共用输出目录。更改工具链或源码可能产生不同的程序指纹。如果要打包自己的修改，请在核对产物后，仅在自己的分支更新这三个条目的 SHA-256 和字节数，保留原有相对路径。不要把游戏文件或合成结果加入仓库。玩家端预检方法见[手册](USER_GUIDE.md)。
 
+玩家包的文件清单由 `scripts/dev/release-layout.ps1` 维护，玩家包和源码包共用同一份映射。调整目录时请同时核对两个 CMD 入口、`profiles/release.me3` 的相对路径以及包内文档链接。
+
 ## 对应源码
 
 从干净的 Git 提交运行下列命令，将项目源码与玩家包放入同一个输出目录。源码包不含 Git 历史、预编译工具或游戏文件。Rust 依赖用 `cargo fetch --locked` 获取，Git 依赖版本见 `Cargo.lock`。Smithbox 和 ME3 的输入见上表，源代码链接见[第三方说明](../THIRD-PARTY-NOTICES.md)。

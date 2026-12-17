@@ -1,5 +1,7 @@
 ﻿$ExpectedEldenRingSha256 = 'f9118fea2cfd8fa3901e8060bfadb1552cb2471771ded8a5b662c4e298ffb328'
 $IsolatedSaveName = 'ER0000.ff14_samurai_native.sl2'
+$RuntimePath = 'tools/runtime/sam_runtime.dll'
+$ManifestRelative = 'profiles/MANIFEST-SHA256.txt'
 $Me3Hashes = [ordered]@{
     'tools/me3/bin/me3.exe'          = '203a726ab40ecac6ee9deaba1aa96f741d87e12def549cdeb48f99e5fe16d52d'
     'tools/me3/bin/me3-launcher.exe' = '4195535ac8448d20e620bc911772a18fc75462e4c36668968164842d787d0011'
@@ -14,7 +16,7 @@ function Get-ReleaseRoot([string]$Version = '2.4.0') {
             return (Join-Path $repoRoot "dist\ERA-FFXIV-v$Version-Steam")
         }
     }
-    return $PSScriptRoot
+    return (Split-Path -Parent $PSScriptRoot)
 }
 
 function Get-SteamRoots {
@@ -189,7 +191,7 @@ function Get-LocalTreeFiles([string]$Path) {
 
 # The public archive contains hashes only. The local overlay stays outside the ZIP.
 function Assert-LocalOverlay($Entries, [string]$AssetsRoot, [string]$DllPath, [switch]$Exact, [switch]$HistoricalW12c, [switch]$HistoricalV220) {
-    $required = @('sam_runtime.dll', 'action/eventNameId.txt', 'action/stateNameId.txt',
+    $required = @($RuntimePath, 'action/eventNameId.txt', 'action/stateNameId.txt',
         'action/variableNameId.txt', 'chr/c0000.anibnd.dcx', 'chr/c0000.behbnd.dcx',
         'chr/c0000_a00_hi.anibnd.dcx', 'parts/wp_a_9330.partsbnd.dcx', 'parts/wp_a_9330_l.partsbnd.dcx',
         'parts/wp_a_9250.partsbnd.dcx', 'parts/wp_a_9250_l.partsbnd.dcx',
@@ -217,14 +219,14 @@ function Assert-LocalOverlay($Entries, [string]$AssetsRoot, [string]$DllPath, [s
     if ($Exact) {
         foreach ($file in (Get-LocalTreeFiles $AssetsRoot)) {
             $name = $file.FullName.Substring($AssetsRoot.Length + 1).Replace('\','/')
-            if (-not $Entries.ContainsKey($name) -or $name -eq 'sam_runtime.dll') {
+            if (-not $Entries.ContainsKey($name) -or $name -eq $RuntimePath) {
                 throw "挂载目录有未登记文件 $name"
             }
         }
     }
     foreach ($entry in $Entries.Values) {
         $name = $entry.Relative
-        if ($name -ceq 'sam_runtime.dll') {
+        if ($name -ceq $RuntimePath) {
             $path = $DllPath
         } elseif ($name -cmatch '^(?:action/[A-Za-z0-9_]+\.txt|(?:parts|chr)/[A-Za-z0-9_.]+\.dcx)$') {
             $path = Join-Path $AssetsRoot $name

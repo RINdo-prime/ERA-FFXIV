@@ -6,7 +6,7 @@ start_online = false
 game = "eldenring"
 
 [[natives]]
-path = "../sam_runtime.dll"
+path = "../tools/runtime/sam_runtime.dll"
 optional = false
 enabled = true
 load_before = []

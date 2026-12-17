@@ -1,3 +1,3 @@
-c8fe99732a431462498acb077c72199f2bd4f4575c1910e9acb5ff7573acf1ea  5072384  sam_runtime.dll
+c8fe99732a431462498acb077c72199f2bd4f4575c1910e9acb5ff7573acf1ea  5072384  tools/runtime/sam_runtime.dll
 ece2ee14f6bdeca6d7cd3f442cbf917972b3bca8a01f65a7bbffe3a0f11f9e49  38009546  tools/builder/era-asset-pack.exe
 ad492cb2106314776e17836959f7fbed23b1fa4a5ae1187908ad12b35eed9ead  1147904  tools/builder/era-asset-extract.exe
