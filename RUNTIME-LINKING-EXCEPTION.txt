@@ -1,0 +1,25 @@
+ERA-FFXIV runtime linking permission under GNU GPL version 3, section 7
+Copyright (c) 2026 RINdo-prime
+
+The copyright holder grants the following additional permission only for
+the holder's own Rust runtime code under crates/ (er-ffxiv-core, sam-runtime,
+job-samurai, job-redmage, job-scholar and job-darkknight).
+
+You may link that code with the unmodified eldenring, fromsoftware-shared,
+fromsoftware-shared-macros and fromsoftware-shared-stl components from
+https://github.com/vswarte/fromsoftware-rs at commit
+57023153d786c4b13fe95d9170e6dcd9d35093ea and convey the resulting combined
+runtime, subject to the applicable upstream terms for those components.
+This permission accommodates the NON-AI terms on those components only.
+It does not impose those terms on the independent ERA-FFXIV code.
+
+All other requirements of GPL-3.0-only, including the obligation to provide
+Corresponding Source for the covered work, remain in force. Preserve the
+upstream notices and the rights of the upstream authors. This permission
+does not grant rights in any third-party material or change its license.
+It does not extend to other revisions, any other dependencies, the asset
+tools, the launcher, or contributions the grantor does not own.
+
+As provided by GPLv3 section 7, you may remove this additional permission
+from your copy. See LICENSE for the unmodified GPLv3 text and
+tools/builder/RUST-NOTICES.txt for the upstream NON-AI texts.

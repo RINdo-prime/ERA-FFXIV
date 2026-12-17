@@ -19,9 +19,10 @@
     <ProjectReference Include="..\anibnd-packer\AnibndPacker.csproj" />
     <ProjectReference Include="..\parts-converter\PartsConverter.csproj" />
   </ItemGroup>
-  <Target Name="ExcludeConsoleTextureDependencies" AfterTargets="PrepareForBundle" BeforeTargets="GenerateSingleFileBundle">
+  <!-- Ship our code and the .NET runtime only. Smithbox is restored from its own release. -->
+  <Target Name="ExcludeSmithbox" AfterTargets="PrepareForBundle" BeforeTargets="GenerateSingleFileBundle">
     <ItemGroup>
-      <FilesToBundle Remove="@(FilesToBundle)" Condition="'%(FilesToBundle.Filename)%(FilesToBundle.Extension)' == 'DrSwizzler.dll'" />
+      <FilesToBundle Remove="@(FilesToBundle)" Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(FilesToBundle.Filename)%(FilesToBundle.Extension)', '^(Andre\.|Havok\.|Microsoft\.Extensions\.|BouncyCastle\.|CommunityToolkit\.|DotNext\.|System\.IO\.Hashing\.|ZstdNet\.|DrSwizzler\.|libzstd\.|bhd5_decrypt_rust\.|EldenRingDictionary\.|HavokTypeRegistry20180100\.)'))" />
     </ItemGroup>
   </Target>
 </Project>

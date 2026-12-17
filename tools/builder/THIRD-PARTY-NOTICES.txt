@@ -1,12 +1,11 @@
 ERA-FFXIV ASSET BUILDERS
 Third-party notices and source references for the 2.4.0 build
 
-NOTICE STATUS
-This inventory is preliminary. A public distribution requires Complete
-Corresponding Source for the packer, review of the final binary component
-manifest, and all required notices. Entries marked pending require resolution
-before a public release. The accompanying LICENSE-MIT reproduces the Ironworks
-notice.
+DISTRIBUTION
+The ERA archive includes the self-contained .NET runtime and project
+assemblies. Smithbox binaries and data are obtained separately from the
+official 2.2.6 ZIP on the player's machine. Notices for those external
+inputs are included for reference. LICENSE-MIT reproduces Ironworks' notice.
 
 ERA-ASSET-EXTRACT
 Ironworks 0.4.1, commit 49bdf0384c7b4390f590e06a80874aee2d7a3bfd (MIT).
@@ -18,10 +17,8 @@ The direct Rust dependencies also include bcndecode 0.2.0 (MIT) and glam
 Cargo.lock also includes adler2, array-init, binrw, bytemuck, cfg-if,
 crc32fast, deranged, either, equivalent, flate2, hashbrown, indexmap,
 miniz_oxide, num-conv, num_enum, owo-colors, powerfmt, simd-adler32, strum,
-thiserror, time and time-core, plus build-time macro dependencies. Retain
-the applicable copyright and license texts for the final shipped closure.
-Rust toolchain notices for any statically linked standard library components
-must be checked against the selected toolchain.
+thiserror, time and time-core, plus build-time macro dependencies. See
+RUST-NOTICES.txt and COPYRIGHT-library.html for notices.
 https://crates.io/crates/bcndecode/0.2.0
 https://crates.io/crates/glam/0.30.10
 https://github.com/rust-lang/rust#license
@@ -75,16 +72,10 @@ https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.14
 https://github.com/dotnet/runtime/tree/v10.0.14
 https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/
 
-DATA AND NATIVE COMPONENTS PENDING RELEASE REVIEW
-EldenRingDictionary.txt is a UXM-style game archive filename dictionary
-distributed by Smithbox. Its file-specific source and redistribution scope
-require confirmation. HavokTypeRegistry20180100.xml is distributed by
-Smithbox under the HKLib.Reflection resource path. Check the registry's
-generation inputs and redistribution scope alongside HKLib's code license.
-bhd5_decrypt_rust.dll matches the binary stored by Smithbox at the pinned
-tag. The same tag includes its Rust project and lockfile. The exact binary
-build correspondence, dependency notices and redistribution scope remain
-pending.
+EXTERNAL INPUTS ONLY
+The UXM dictionary, Havok type registry, bhd5_decrypt_rust.dll and other
+Smithbox dependencies are excluded from the .NET bundle and release ZIP.
+The upstream release hash and 30 individual file hashes are verified locally.
 https://github.com/vawser/Smithbox/tree/d144cc7f85b755665f3291edf1bae847094c1963/src/Smithbox.Data/Assets
 https://github.com/vawser/Smithbox/tree/d144cc7f85b755665f3291edf1bae847094c1963/src/Havok/HKLib.Reflection/Res
 https://github.com/vawser/Smithbox/tree/d144cc7f85b755665f3291edf1bae847094c1963/src/Andre/Andre.Formats

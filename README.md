@@ -15,7 +15,7 @@ ERA-FFXIV 将《最终幻想 XIV》7.0 的四套职业战斗系统带入《艾�
 > [!IMPORTANT]
 > **仅限离线单机。** 模组通过 Mod Engine 3 加载，使用独立存档。请勿修改离线配置或将模组存档用于联机。
 >
-> **v2.4.0 尚未发布。** 本版首次启动时从两款游戏的本地客户端生成所需文件。安装步骤及版本要求见下文。
+> **v2.4.0 尚未发布。** 首次准备需获取 Smithbox 2.2.6（约 283 MiB），支持提前下载后离线安装。游戏资源来自本机的两个客户端。
 
 ## 职业与武器
 
@@ -53,8 +53,9 @@ ERA-FFXIV 将《最终幻想 XIV》7.0 的四套职业战斗系统带入《艾�
 
 1. 从 [Releases](https://github.com/RINdo-prime/ERA-FFXIV/releases) 下载 `ERA-FFXIV-v2.4.0-Steam.zip` 和同名的 `.sha256` 文件。[核对校验值](docs/ROLLBACK_AND_INTEGRITY.md)后，完整解压到两个游戏目录之外的可写文件夹。GitHub 自动生成的 **Source code** 压缩包仅供开发使用。
 2. 退出法环，双击 **`Launch-ERA-FFXIV.cmd`**。若启动器未能自动定位游戏，按提示选择法环的 `eldenring.exe` 和 FF14 的安装根目录。
-3. 首次启动会在本机生成并校验 **95 个文件**，可能需要数分钟。请保持窗口开启。后续启动会复用通过校验的文件。
-4. 若当前账号有原版角色且尚无模组存档，输入 **Y** 将角色复制到独立存档 `ER0000.ff14_samurai_native.sl2`。输入 **N** 会取消本次启动。原版和模组的进度此后分别保存。
+3. 首次准备时，启动器先检查同目录下的 `Smithbox_2_2_6_2026_09_20_b.zip`。如果没有该文件，会从 GitHub 下载并校验。**离线安装**请提前从 [Smithbox 2.2.6 官方发行页](https://github.com/vawser/Smithbox/releases/tag/2.2.6) 下载这个 ZIP，原样放在 `Launch-ERA-FFXIV.cmd` 旁边。无需解压或运行 Smithbox。
+4. 启动器会在本机生成并校验 **95 个文件**，可能需要数分钟。请保持窗口开启。后续启动会复用通过校验的文件，无需再次联网获取 Smithbox。
+5. 若当前账号有原版角色且尚无模组存档，输入 **Y** 将角色复制到独立存档 `ER0000.ff14_samurai_native.sl2`。输入 **N** 会取消本次启动。原版和模组的进度此后分别保存。
 
 进入游戏后，在右手装备对应类别的武器即可激活职业。发行版不额外发放武器。
 
@@ -97,6 +98,6 @@ ERA-FFXIV 将《最终幻想 XIV》7.0 的四套职业战斗系统带入《艾�
 
 运行时使用 Rust 和 DirectX 12，四个职业分别维护技能与状态逻辑。构建工具使用 Rust 和 C#。依赖版本、编译命令和目录结构见[构建说明](docs/BUILD.md)。
 
-项目自有代码采用 [GPL-3.0-only](LICENSE)。感谢 Mod Engine 3、Smithbox、SoulsFormats、HKLib、Ironworks、fromsoftware-rs 和 hudhook 的开发者。各组件的许可与来源见[第三方说明](THIRD-PARTY-NOTICES.md)。
+项目自有代码采用 [GPL-3.0-only](LICENSE)。自有 Rust 运行时代码另有一项针对固定版本 fromsoftware-rs 的[限定链接许可](RUNTIME-LINKING-EXCEPTION.txt)。感谢 Mod Engine 3、Smithbox、SoulsFormats、HKLib、Ironworks、fromsoftware-rs 和 hudhook 的开发者。各组件的许可与来源见[第三方说明](THIRD-PARTY-NOTICES.md)。
 
 本项目为非官方模组，与两款游戏的开发商及发行商无关。游戏名称、商标及资源归各自权利人所有。请使用本机客户端生成所需文件，不要分发生成的 `mod-assets` 目录。

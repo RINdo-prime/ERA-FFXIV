@@ -1,4 +1,6 @@
 ﻿# Windows PowerShell 5.1. Called only after package, clients and tool hashes are checked.
+. (Join-Path $PSScriptRoot 'smithbox.ps1')
+
 function Get-ClientKey([string]$Game, [string]$Ffxiv, $Manifest) {
     if (-not [Environment]::Is64BitProcess -or -not [IO.File]::Exists((Join-Path ([Environment]::SystemDirectory) 'vcruntime140.dll'))) {
         throw '需要 64 位 Windows PowerShell 和 Visual C++ x64 运行库。请先完成 Steam 游戏的首次安装。'
@@ -68,6 +70,7 @@ function New-LocalAssets($Root, $Game, $Ffxiv, $Stage) {
         $env:ERA_FFXIV_ROOT = $Ffxiv
         $env:ERA_ELDEN_RING_GAME = $Game
         $env:DOTNET_BUNDLE_EXTRACT_BASE_DIR = Join-Path $Stage 'runtime'
+        Initialize-BuilderDependencies $Root $Stage $pack
         Write-Host '[1/4] 读取本机角色骨架和挂点……'
         Wait-AssetStep (Start-AssetStep $pack @('--cleanroom-rig',$Game,$rig) "$Stage\rig") "$Stage\rig"
         Write-Host '[2/4] 从 FF14 生成 236 段动画，同时转换 89 项模型资产……'
@@ -114,7 +117,13 @@ function Install-LocalAssets($Root, $Game, $Ffxiv, $Manifest, [switch]$ReadOnly)
             Write-Warning "$($_.Exception.Message) 将重新合成并保留旧目录。"
         }
     } elseif ($ReadOnly) {
-        Write-Host '[首次使用] 双客户端与合成工具已就绪。正常启动将自动准备本地资产。'
+        $localZip = Join-Path $Root $SmithboxZip
+        if (Test-Path -LiteralPath $localZip) {
+            Assert-SmithboxArchive $localZip
+            Write-Host '[首次使用] 本地 Smithbox ZIP 已通过校验。'
+        } else {
+            Write-Host "[首次使用] 正常启动将下载 Smithbox（约 283 MiB）。离线使用可将 $SmithboxZip 放在启动器旁。"
+        }
         return
     }
     if (([IO.DriveInfo]::new([IO.Path]::GetPathRoot($Root))).AvailableFreeSpace -lt 1GB) {

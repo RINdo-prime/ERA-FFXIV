@@ -1,4 +1,5 @@
 [package]
+# Additional permission for the pinned runtime dependency: ../../RUNTIME-LINKING-EXCEPTION.txt
 license = "GPL-3.0-only"
 name = "job-darkknight"
 version = "0.1.0"

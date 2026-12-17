@@ -1,4 +1,5 @@
 [package]
+# Additional permission for the pinned runtime dependency: ../../RUNTIME-LINKING-EXCEPTION.txt
 license = "GPL-3.0-only"
 name = "job-scholar"
 version = "0.2.0"

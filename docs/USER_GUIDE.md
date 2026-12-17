@@ -6,9 +6,15 @@
 
 1. [核对 ZIP](ROLLBACK_AND_INTEGRITY.md)，完整解压到两个游戏目录之外的新文件夹。包里已经有 Mod Engine 3，不用另装。
 2. 确认 Steam 已登录，法环已经退出。双击 `Launch-ERA-FFXIV.cmd`。如果需要手动选路径，法环选 `eldenring.exe`，FF14 选含 `game\sqpack` 的根目录。
-3. 等待首次合成完成。启动器会检查 95 个文件，通常要等几分钟。请勿复制旧版 `mod-assets`。
+3. 启动器优先使用本地 Smithbox ZIP，找不到时自动从 GitHub 获取（约 283 MiB）。等待首次合成完成。启动器会检查 95 个文件，通常要等几分钟。请勿复制旧版 `mod-assets`。
 
 若 Steam 未运行，启动器会询问是否打开。检测到多个存档目录时，请选择 Steam 当前登录账号。首次可输入 **Y**，将原版角色只读复制到独立的 `ER0000.ff14_samurai_native.sl2`。已有原版存档时输入 **N** 会安全退出，因为 ME3 0.13.0 默认会自动复制原版存档。想从空存档开始，可使用尚无原版存档的 Steam 账号。 [ME3 0.13.0 存档配置](https://github.com/garyttierney/me3/blob/v0.13.0/docs/configuration-reference.md)
+
+### 离线安装和下载失败处理
+
+如需完全离线准备，请从 [Smithbox 官方发行页](https://github.com/vawser/Smithbox/releases/tag/2.2.6) 获取 `Smithbox_2_2_6_2026_09_20_b.zip`。将原始文件放在 `Launch-ERA-FFXIV.cmd` 旁边，保留文件名和扩展名。无需解压、安装或运行 Smithbox。
+
+启动器只在需要生成文件时使用该压缩包。下载或手动放入的 ZIP 均会先核对 SHA-256，再提取并逐项校验 30 个依赖文件。校验失败会停止，不会覆盖手动提供的 ZIP。请先移走损坏的副本，再重试下载。成功后可以保留原 ZIP，以便以后离线重建。
 
 ### 预先准备资产
 
@@ -20,7 +26,7 @@
 Launch-ERA-FFXIV.cmd --dry-run
 ```
 
-预检校验文件、游戏版本、FFXIV 目录与离线配置，无弹窗、无写入、无 ME3 或游戏进程。需要手动指定路径时，使用已安装文件的实际位置替换下面的占位路径。
+预检校验文件、游戏版本、FFXIV 目录与离线配置。需要首次准备时会检查已有的 Smithbox ZIP 或提示下载大小。预检不下载、不写入、不启动 ME3 或游戏。需要手动指定路径时，使用已安装文件的实际位置替换下面的占位路径。
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\launch-v2.ps1 -DryRun -EldenRingExe '<法环 Game 目录>\eldenring.exe' -FfxivRoot '<FFXIV 安装目录>'

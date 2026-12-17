@@ -17,7 +17,7 @@
 
 ## 编译环境
 
-在 Windows x64 上安装 Rust MSVC 工具链、Visual Studio C++ Build Tools、Windows SDK 和 .NET 10 SDK。参考构建使用 Rust/Cargo 1.99.1、.NET SDK 10.0.403 和 Windows PowerShell 5.1。首次构建需要获取 Cargo.lock 与 .NET 引用的依赖。以下命令均从仓库根目录执行。
+在 Windows x64 上安装 Rust MSVC 工具链、Visual Studio C++ Build Tools、Windows SDK 和 .NET 10 SDK。参考构建使用 Rust/Cargo 1.99.1、.NET SDK 10.0.403 和 Windows PowerShell 5.1。封装需要同一工具链的 `rust-docs` 组件，用于复制标准库版权声明。首次构建需要获取 Cargo.lock 与 .NET 引用的依赖。以下命令均从仓库根目录执行。
 
 ```powershell
 cargo test --workspace --locked --release
@@ -42,6 +42,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\dev\import-depende
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\dev\build-asset-pack.ps1 -OutputDirectory .\target\w14-release\builder
 ```
 
+## 单独验证依赖
+
+以下测试不读取游戏目录、启动游戏或生成游戏资产。手动模式只使用指定的官方压缩包。将 `-Archive` 和路径替换为 `-Download` 可测试自动下载。测试在独立临时目录内检查 30 项输入、程序集加载、二次复用及损坏拦截。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\dev\test-builder-dependencies.ps1 -Archive '..\Smithbox_2_2_6_2026_09_20_b.zip'
+```
+
 ## 生成本地测试包
 
 ```powershell
@@ -50,7 +58,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-release.ps
 
 去掉 `-SkipBuild` 会重新构建两个 Rust 程序和 C# 工具。默认输出到 `dist`，同名文件已存在时会停止。需要独立目录时加上 `-OutputDirectory .\dist\review`。
 
-封装器会检查 `profiles/v2.4.0-tools.sha256.txt`。不同的工具链、源码或构建路径可能产生不同的程序指纹。如果要打包自己的修改，请在核对产物后，仅在自己的分支更新这三个条目的 SHA-256 和字节数，保留原有相对路径。不要把游戏文件或合成结果加入仓库。玩家端预检方法见[手册](USER_GUIDE.md)。
+封装器会检查 `profiles/v2.4.0-tools.sha256.txt`。Windows MSVC 链接采用 `/Brepro` 和 `/DEBUG:NONE`，C# 发布关闭自动加入 Git 提交号。请在相同工具链上、不同路径中对照三个程序的完整哈希。不要让测试与发布构建共用输出目录。更改工具链或源码可能产生不同的程序指纹。如果要打包自己的修改，请在核对产物后，仅在自己的分支更新这三个条目的 SHA-256 和字节数，保留原有相对路径。不要把游戏文件或合成结果加入仓库。玩家端预检方法见[手册](USER_GUIDE.md)。
+
+## 对应源码
+
+从干净的 Git 提交运行下列命令，将项目源码与玩家包放入同一个输出目录。源码包不含 Git 历史、预编译工具或游戏文件。Rust 依赖用 `cargo fetch --locked` 获取，Git 依赖版本见 `Cargo.lock`。Smithbox 和 ME3 的输入见上表，源代码链接见[第三方说明](../THIRD-PARTY-NOTICES.md)。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-source.ps1 -OutputDirectory .\dist
+```
 
 ## 分发前
 

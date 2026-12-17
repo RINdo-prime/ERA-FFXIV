@@ -10,7 +10,8 @@ $tempRoot = (Get-Item -LiteralPath ([IO.Path]::GetTempPath())).FullName.TrimEnd(
 $stage = [IO.Path]::GetFullPath((Join-Path $tempRoot ('era-asset-pack-' + [guid]::NewGuid().ToString('N'))))
 [void][IO.Directory]::CreateDirectory($stage)
 try {
-    & dotnet publish $project -c Release --nologo -p:DebugType=None -p:DebugSymbols=false -o $stage
+    & dotnet publish $project -c Release --nologo -p:DebugType=None -p:DebugSymbols=false `
+        -p:IncludeSourceRevisionInInformationalVersion=false -p:EnableSourceControlManagerQueries=false -o $stage
     if ($LASTEXITCODE -ne 0) { throw "era-asset-pack publish failed ($LASTEXITCODE)." }
     $exe = Join-Path $stage 'era-asset-pack.exe'
     if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
